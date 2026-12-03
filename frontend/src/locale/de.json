@@ -3702,6 +3702,7 @@
         "custom_openapi": "Eine OpenAPI-Spezifikation importieren und ihre Endpunkte als Werkzeuge aufrufen.",
         "github": "Repositorys in Wissen synchronisieren und Agenten Code, Issues und Pull Requests lesen lassen.",
         "google_drive": "Docs, Tabellen und PDFs ins Wissen synchronisieren.",
+        "mcp_aimlapi": "Im Web suchen, Seiten crawlen, Dokumente auslesen und KI-Modelle über ein AI/ML API-Konto ausführen.",
         "mcp_airtable": "Datensätze in Airtable-Bases suchen, lesen und aktualisieren.",
         "mcp_alphavantage": "Aktienkurse, Fundamentaldaten, Devisen, Krypto, Wirtschaftsindikatoren und Marktnachrichten abrufen.",
         "mcp_atlassian": "Jira-Issues und Confluence-Seiten durchsuchen und aktualisieren.",

@@ -385,6 +385,57 @@ def test_context7_preset_uses_remote_oauth_catalog_contract() -> None:
     assert context7.docs_url == "https://context7.com/docs/resources/all-clients"
 
 
+def test_aimlapi_preset_uses_remote_oauth_catalog_contract() -> None:
+    aimlapi = catalog.get_definition("mcp:aimlapi")
+
+    assert aimlapi is not None
+    assert aimlapi.publisher == "preset"
+    assert aimlapi.name == "AI/ML API"
+    assert aimlapi.category == "search"
+    assert aimlapi.mcp_url == "https://mcp.aimlapi.com/mcp"
+    assert aimlapi.mcp_base_url == "https://mcp.aimlapi.com"
+    assert aimlapi.auth_kind == "mcp_oauth"
+    assert aimlapi.capabilities == ("read",)
+    assert aimlapi.docs_url == "https://docs.aimlapi.com/quickstart/mcp"
+
+
+def test_aimlapi_paid_tools_start_off() -> None:
+    """Only the free lookups start on; chat, generation and tools_run wait for the user."""
+    default_actions = catalog.get_definition("mcp:aimlapi").default_actions
+
+    assert {"models_search", "model_get", "account_balance", "tools_search"} <= set(default_actions)
+    paid = {
+        "llm_chat",
+        "embeddings_create",
+        "image_generate",
+        "image_edit",
+        "video_generate",
+        "audio_generate",
+        "speech_generate",
+        "speech_transcribe",
+        "document_ocr",
+        "tools_run",
+    }
+    assert not paid & set(default_actions)
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://mcp.aimlapi.com.evil.example/mcp",
+        "https://evil.example/mcp.aimlapi.com/mcp",
+        "https://aimlapi.com/mcp",
+        "https://api.aimlapi.com/mcp",
+        "http://mcp.aimlapi.com/mcp",
+    ],
+)
+def test_aimlapi_preset_matches_only_its_exact_host(url: str) -> None:
+    """The connection's sign-in is stored under the preset's base URL, so a lookalike host gets none of it."""
+    assert catalog.preset_for_url("https://mcp.aimlapi.com/mcp").key == "mcp:aimlapi"
+    assert catalog.preset_for_url(url) is None
+
+
+
 def test_twelvedata_preset_uses_remote_oauth_catalog_contract():
     twelvedata = catalog.get_definition("mcp:twelvedata")
 

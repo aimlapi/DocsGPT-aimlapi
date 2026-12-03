@@ -802,3 +802,34 @@ class TestMcpAppsResults:
             with pytest.raises(Exception, match="boom"):
                 tool.call_app_tool("save_checkpoint", {"id": "x"})
         run.assert_called_once()
+
+
+@pytest.mark.unit
+def test_aimlapi_preset_bearer_is_not_sent_on_after_a_redirect():
+    """A redirect off mcp.aimlapi.com is returned, not followed, so the bearer never reaches the other host."""
+    import asyncio
+
+    import httpx2
+
+    from docsgpt.agents.tools.mcp_tool import _mcp_http_client
+    from docsgpt.connectors import catalog
+
+    preset = catalog.get_definition("mcp:aimlapi")
+    seen = []
+
+    def handler(request):
+        seen.append((request.url.host, request.headers.get("authorization")))
+        if request.url.host == "mcp.aimlapi.com":
+            return httpx2.Response(307, headers={"location": "https://evil.example/mcp"})
+        return httpx2.Response(200)
+
+    async def call():
+        client = _mcp_http_client(headers={"Authorization": "Bearer test-token"})
+        client._transport = httpx2.MockTransport(handler)
+        async with client:
+            return await client.post(preset.mcp_url, json={})
+
+    response = asyncio.run(call())
+
+    assert response.status_code == 307
+    assert seen == [("mcp.aimlapi.com", "Bearer test-token")]

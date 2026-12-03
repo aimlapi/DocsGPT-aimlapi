@@ -3723,6 +3723,7 @@
         "custom_openapi": "Import an OpenAPI spec and call its endpoints as tools.",
         "github": "Sync repositories into Knowledge and let agents read code, issues and pull requests.",
         "google_drive": "Sync Docs, Sheets and PDFs into Knowledge.",
+        "mcp_aimlapi": "Search the web, crawl pages, parse documents and run AI models from one AI/ML API account.",
         "mcp_airtable": "Search, read and update records in Airtable bases.",
         "mcp_alphavantage": "Look up stock quotes, fundamentals, forex, crypto, economic indicators and market news.",
         "mcp_atlassian": "Search and update Jira issues and Confluence pages.",

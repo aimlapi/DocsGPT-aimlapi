@@ -3840,6 +3840,7 @@
         "custom_openapi": "Importa una especificación OpenAPI y usa sus endpoints como herramientas.",
         "github": "Sincroniza repositorios con Conocimiento y deja que los agentes lean código, issues y pull requests.",
         "google_drive": "Sincroniza Docs, Hojas de cálculo y PDF en Conocimiento.",
+        "mcp_aimlapi": "Busca en la web, rastrea páginas, procesa documentos y ejecuta modelos de IA con una sola cuenta de AI/ML API.",
         "mcp_airtable": "Busca, lee y actualiza registros en bases de Airtable.",
         "mcp_alphavantage": "Consulta cotizaciones de acciones, datos fundamentales, divisas, criptomonedas, indicadores económicos y noticias del mercado.",
         "mcp_atlassian": "Busca y actualiza incidencias de Jira y páginas de Confluence.",

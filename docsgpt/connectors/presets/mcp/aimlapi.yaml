@@ -1,0 +1,34 @@
+# One connection reaches web search, crawling, document parsing and other
+# Agent Tools, plus chat, image, video, speech and embedding models. Model
+# lookups and account checks are free; chat, embeddings, generation, OCR and
+# tools_run are billed per run to the user's AI/ML API account. The server
+# also takes an API key as ``Authorization: Bearer <key>`` for a custom MCP
+# connector.
+key: mcp:aimlapi
+name: AI/ML API
+description: Search the web, crawl pages, parse documents and run AI models from one AI/ML API account.
+category: search
+mcp_url: https://mcp.aimlapi.com/mcp
+auth_kind: mcp_oauth
+capabilities: [read]
+docs_url: https://docs.aimlapi.com/quickstart/mcp
+# The free tools start on; the paid ones (llm_chat, embeddings_create,
+# image_generate, image_edit, video_generate, audio_generate, speech_generate,
+# speech_transcribe, document_ocr, tools_run) start Off until the user turns
+# them on.
+default_actions:
+  - ping
+  - account_balance
+  - account_usage
+  - models_list
+  - models_search
+  - models_compare
+  - model_get
+  - models_find_best
+  - jev_model_search
+  - jev_tool_search
+  - tools_search
+  - tools_inspect
+  - tools_run_status
+  - job_status
+  - job_result

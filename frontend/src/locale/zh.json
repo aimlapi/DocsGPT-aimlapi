@@ -3669,6 +3669,7 @@
         "custom_openapi": "导入 OpenAPI 规范，并将其端点作为工具调用。",
         "github": "将仓库同步到知识库，并让智能体读取代码、Issue 和拉取请求。",
         "google_drive": "将文档、表格和 PDF 同步到知识库。",
+        "mcp_aimlapi": "通过一个 AI/ML API 账户搜索网页、抓取页面、解析文档并运行 AI 模型。",
         "mcp_airtable": "搜索、读取和更新 Airtable 数据库中的记录。",
         "mcp_alphavantage": "查询股票报价、基本面数据、外汇、加密货币、经济指标和市场新闻。",
         "mcp_atlassian": "搜索和更新 Jira 问题与 Confluence 页面。",
